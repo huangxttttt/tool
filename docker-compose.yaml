@@ -1,0 +1,20 @@
+services:
+  difytool-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bill73777/difytool:latest
+    container_name: dify-tool
+    ports:
+      - "8776:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+    shm_size: "2gb"
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    restart: always
